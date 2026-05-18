@@ -1,0 +1,20 @@
+services:
+  bluray_app:
+    build: .
+    container_name: bluray_app
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: dpostgresql-db-1
+      DB_PORT: 5432
+      DB_NAME: bluray_db
+      DB_USER: bluray_user
+      DB_PASSWORD: bluray_user
+      DB_SCHEMA: bluray
+    networks:
+      - dpostgresql_default
+
+networks:
+  dpostgresql_default:
+    external: true
